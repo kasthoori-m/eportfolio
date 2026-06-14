@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasthoori Mohan | e-Portfolio</title>
+    <style>
+        :root {
+            /* EduQuest Brand Palette */
+            --navy: #14244B;
+            --teal: #00B2A9;
+            --gold: #FCD34D;
+            --navy-light: #1f366e;
+            --bg-body: #f4f7f6;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-muted: #555555;
+            --nav-bg: rgba(20, 36, 75, 0.98); /* Navy with slight transparency */
+            
+            --shadow: 0 4px 12px rgba(20, 36, 75, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 178, 169, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+            color: var(--navy);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--teal);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--teal);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--navy);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        section {
+            padding: 5rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bg-light {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 3.5rem;
+            margin: 2rem auto;
+            border-top: 6px solid var(--teal);
+        }
+
+        header {
+            padding: 3rem 20px 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #e0f2f1 100%);
+            border-bottom: 1px solid #d1e5e4;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-logo {
+            width: 160px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 8px 16px rgba(0, 178, 169, 0.2));
+            border-radius: 24px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--teal);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 178, 169, 0.3);
+        }
+
+        .profile-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            color: var(--navy);
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .horizontal-scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 0 2rem 0;
+            scroll-snap-type: x mandatory;
+            /* Scrollbar styling */
+            scrollbar-width: thin;
+            scrollbar-color: var(--teal) #e0e0e0;
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .horizontal-scroll-container::-webkit-scrollbar-track {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+        
+        .horizontal-scroll-container::-webkit-scrollbar-thumb {
+            background-color: var(--teal);
+            border-radius: 10px;
+        }
+
+        .horizontal-scroll-container .card {
+            flex: 0 0 380px; /* Fixed width for horizontal items */
+            scroll-snap-align: start;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0f0f0;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(0, 178, 169, 0.3);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            background-color: var(--navy);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .card-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            color: var(--navy);
+            font-size: 1.4rem;
+        }
+
+        .card-desc {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--teal);
+            font-size: 0.95rem;
+        }
+
+        .card-reflection {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--navy);
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--teal);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 178, 169, 0.4);
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            background-color: rgba(0, 178, 169, 0.1);
+            color: var(--navy);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(0, 178, 169, 0.3);
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background-color: var(--teal);
+            color: white;
+        }
+
+        .resources-list {
+            list-style: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .resources-list li {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .resources-list li:last-child {
+            border-bottom: none;
+        }
+
+        .resources-list li::before {
+            content: "✦";
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            line-height: 1;
+        }
+
+        .resources-list strong {
+            color: var(--navy);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 3rem 20px;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+            color: #e0e0e0;
+        }
+
+        footer .gold-text {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-logo {
+                color: var(--gold);
+            }
+            header {
+                padding: 4rem 20px 2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .profile-details {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                border-radius: 16px;
+            }
+            .bg-light {
+                padding: 1.5rem;
+            }
+            .horizontal-scroll-container .card {
+                flex: 0 0 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#labs">Labs</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content">
+            <img src="EduQuest_logo.png" alt="EduQuest App Logo" class="app-logo" onerror="this.src='https://placehold.co/160x160/00B2A9/ffffff?text=EduQuest'">
+            <span class="badge">SDG 4 - Quality Education</span>
+            <h1>Kasthoori Mohan</h1>
+            <h2>A220945</h2>
+            <br>
+            <div class="profile-details">
+                <span><strong>Course:</strong> Mobile Application Programming</span>
+                <span><strong>Program:</strong> Software Engineering</span>
+                <span><strong>Instructor:</strong> Mr. Nelson</span>
+            </div>
+            <p class="intro-text">
+                Through this course, I learnt how to design and build Android applications using Jetpack Compose — starting from static layouts and simple interactions, progressing through Material Design and multi-screen navigation, and finishing with persistent storage using Room. These foundations carried directly into my semester project, EduQuest, an SDG 4 study companion app.
+            </p>
+        </div>
+    </header>
+
+    <section id="labs">
+        <h2>Lab Submissions</h2>
+        <p class="section-subtitle">Five foundational labs covering Jetpack Compose layouts, interaction, Material Design, navigation, ViewModel, and Room.</p>
+        
+        <div class="horizontal-scroll-container">
+            <!-- Lab 1 -->
+            <article class="card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/KqesHq_dI3M" title="Lab 1 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Lab 1: Static UI</h3>
+                    <p class="card-desc">Building a basic static layout using Jetpack Compose.</p>
+                    <p class="card-reflection">Lab 1 introduced me to the fundamentals of Jetpack Compose, teaching me how to structure basic UI elements like text and images. It was a great starting point to understand declarative UI design without relying on traditional XML layouts.</p>
+                </div>
+            </article>
+
+            <!-- Lab 2 -->
+            <article class="card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/hFT92hTE_V8" title="Lab 2 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Lab 2: Interactivity & State</h3>
+                    <p class="card-desc">Implementing user inputs and dynamic state updates.</p>
+                    <p class="card-reflection">In Lab 2, I added interactivity to my application using TextFields and Buttons. Learning to manage dynamic UI updates through state variables was crucial for creating responsive and engaging user experiences.</p>
+                </div>
+            </article>
+
+            <!-- Lab 3 -->
+            <article class="card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/LtN835Yvpr0" title="Lab 3 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Lab 3: Material Design</h3>
+                    <p class="card-desc">Applying themes, typography, and card components.</p>
+                    <p class="card-reflection">Lab 3 focused on Material Design principles, allowing me to apply professional themes, typography, and color schemes. Using Card composables helped me create polished, consistent, and visually appealing layouts across the app.</p>
+                </div>
+            </article>
+
+            <!-- Lab 4 -->
+            <article class="card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/HTD84qOfg1k" title="Lab 4 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Lab 4: Navigation & ViewModel</h3>
+                    <p class="card-desc">Managing multi-screen flows and business logic separation.</p>
+                    <p class="card-reflection">Lab 4 was a major step forward as I learned to implement navigation between multiple screens seamlessly. I also integrated ViewModels to properly manage app state and separate the business logic from the UI components.</p>
+                </div>
+            </article>
+
+            <!-- Lab 5 -->
+            <article class="card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/mnnF_q7DsV0" title="Lab 5 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Lab 5: Room Integration</h3>
+                    <p class="card-desc">Persisting data locally with SQLite and Room components.</p>
+                    <p class="card-reflection">In Lab 5, I successfully implemented local data persistence using the Room database architecture. Understanding DAOs, Entities, and Repositories enabled me to save user data reliably so it survives complete app restarts.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Project Submissions</h2>
+        <p class="section-subtitle">EduQuest — a gamified study companion app for SDG 4: Quality Education.</p>
+        
+        <div class="grid">
+            <!-- Project 1 -->
+            <article class="card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/q1dCpxmLC4c" title="Project 1 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Project 1: EduQuest MVP</h3>
+                    <p class="card-desc">A multi-screen Jetpack Compose application targeting SDG 4.</p>
+                    <p class="card-reflection">Project 1 challenged me to combine multi-screen navigation with robust state management to address Quality Education. I learned the immense importance of a clear UI flow and how ViewModel ensures data consistency across the entire app ecosystem.</p>
+                    <a href="https://github.com/kasthoori-m/A220945_Kasthoori_Nelson_Project1" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="card">
+                <div class="video-container">
+                    <!-- <iframe src="https://www.youtube.com/embed/tpc-cZ58NRU?si=WcWVAlyFkg4FcaOk" title="Project 2 Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/tpc-cZ58NRU?si=Lap6cOcLTVmeI4ee" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Project 2: Advanced EduQuest</h3>
+                    <p class="card-desc">Hardware-aware, cloud-synced app with REST APIs and Sensors.</p>
+                    <p class="card-reflection">Project 2 elevated my app into a fully connected application. Integrating Firebase for cloud syncing, Retrofit for live APIs, and GPS sensors taught me how to build professional-grade, real-world Android solutions that actively solve problems.</p>
+                    <a href="https://github.com/kasthoori-m/A220945_Kasthoori_Nelson_Project2" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="reflection">
+        <div class="bg-light">
+            <h2>Reflection & Learning Journey</h2>
+            <p style="font-size: 1.15rem; color: var(--navy); line-height: 1.8; margin-top: 1.5rem;">
+                Looking back from Lab 1 to Project 2, I can clearly see how each lab built directly on the last. Lab 1 and 2 gave me the basic Compose vocabulary — layouts and state — while Lab 3 taught me to make that layout feel intentional and polished through Material theming. Lab 4 was the biggest shift, turning a single screen into a real multi-screen app with shared state, and Lab 5 introduced Room, the architecture pattern that became central to Project 2's persistence pillar. The biggest challenge in Project 2 was making Room, Firebase, Retrofit, and GPS all work together reliably through one ViewModel, especially around permissions and edge cases like force-closing the app or switching between students on the same device. Throughout, tying every feature back to SDG 4 kept me focused on building something that genuinely helps students study better, not just technically complete.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills & Tech Stack</h2>
+        <div class="skills-container">
+            <span class="skill-tag">Kotlin</span>
+            <span class="skill-tag">Jetpack Compose</span>
+            <span class="skill-tag">Material 3</span>
+            <span class="skill-tag">Navigation Compose</span>
+            <span class="skill-tag">ViewModel & StateFlow</span>
+            <span class="skill-tag">Coroutines</span>
+            <span class="skill-tag">Room Database</span>
+            <span class="skill-tag">Retrofit & OkHttp</span>
+            <span class="skill-tag">Firebase Firestore</span>
+            <span class="skill-tag">Fused Location Provider (GPS)</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">MVVM Architecture</span>
+        </div>
+    </section>
+
+    <section id="resources">
+        <h2>Resources & References</h2>
+        <ul class="resources-list">
+            <li>
+                <div>
+                    <strong>Android Developers Codelabs</strong>
+                    Happy Birthday Card, Tip Calculator, Woof, Cupcake, and Room pathways used throughout Labs 1–5.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>Material 3 Theme Builder</strong>
+                    (m3.material.io/theme-builder) — used in Lab 3 to generate the EduQuest colour palette.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>OpenStreetMap Overpass API</strong>
+                    Free public API used to fetch nearby libraries, cafes, universities, and parks for the Study Map screen.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>Firebase Firestore</strong>
+                    Cloud NoSQL database used for the campus leaderboard.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>Google Play Services Location (Fused Location Provider)</strong>
+                    GPS sensor integration for Campus Check-In.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>Retrofit2, OkHttp, Gson</strong>
+                    Networking and JSON parsing libraries.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>Room (AndroidX)</strong>
+                    Local persistence for student profiles and check-in history.
+                </div>
+            </li>
+            <li>
+                <div>
+                    <strong>AI Assistance</strong>
+                    Claude (Anthropic) and Gemini (Google) were used throughout this project for debugging support, code review, architecture guidance, and help structuring this e-Portfolio and project documentation.
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        <strong>Kasthoori Mohan</strong> &middot; A220945 &middot; Software Engineering &middot; &copy; 2026
+    </footer>
+
+</body>
+</html>
